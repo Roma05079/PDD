@@ -12,8 +12,8 @@ button{font:600 16px system-ui,sans-serif;color:#fff;background:#3566d6;border:0
 #btns [data-a=S]{grid-column:1/4;background:#c8372d}button:disabled{opacity:.4}
 #menu{height:100%;overflow:auto;padding:16px}#list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
 #list button{background:#2c3442;padding:12px 0}#list .ok{background:#24844b}
-#end{display:none;position:fixed;inset:0;background:#8d1c16f2;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;z-index:2}
-#end h1{margin:0;font-size:40px}#end button{background:#fff;color:#222;width:240px}
+#end{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:#8d1c16f2;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;z-index:2}
+#end h1{margin:0;font-size:40px}#end button:focus{outline:5px solid #ffd23d}#end button{background:#fff;color:#222;width:240px}
 </style></head><body>
 <div id="menu"><h1>Автоэкзамен</h1>Выберите любой из 200 уровней. Движение по ПДД РФ: знак и сигнал важнее слов инструктора.<p><button id="qz">Игра: дорожные знаки</button></p><div id="list"></div></div>
 <div id="game"><div id="top"><button id="back">Меню</button><span id="info"></span><button id="snd">Голос: вкл</button></div><canvas id="c"></canvas><div id="say"></div>
@@ -72,7 +72,7 @@ function finish(){let a=anim;anim=null;if(!a.ok){cam={x:0,z:0,a:0};return end(0,
  if(!done.includes(L.i))done.push(L.i);try{localStorage.setItem('ae',JSON.stringify(done))}catch(e){}end(1,'Экзамен сдан. Инструктор '+L.name+' доволен.')}
 function end(win,why){talk(win?'Поздравляю, уровень пройден!':'Вы провалили.');let e=$('end');e.style.display='flex';e.style.background=win?'#14622ff2':'#8d1c16f2';
  e.innerHTML='<h1>'+(win?'Уровень пройден':'Вы провалили')+'</h1><p>'+why+'</p><button>'+(win&&L.i<199?'Следующий уровень':'Начать заново')+'</button><button>Меню</button>';
- let b=e.querySelectorAll('button');b[0].onclick=()=>start(win&&L.i<199?L.i+1:L.i);b[1].onclick=menu}
+ let b=e.querySelectorAll('button');setTimeout(()=>b[0].focus(),50);b[0].onclick=()=>start(win&&L.i<199?L.i+1:L.i);b[1].onclick=menu}
 $('back').onclick=menu;$('snd').onclick=e=>{sound^=1;hush();e.target.textContent='Голос: '+(sound?'вкл':'выкл')};
 /* 3D */
 let g;
